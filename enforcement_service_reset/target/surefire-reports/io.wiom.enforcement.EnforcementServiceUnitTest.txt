@@ -1,0 +1,103 @@
+-------------------------------------------------------------------------------
+Test set: io.wiom.enforcement.EnforcementServiceUnitTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.557 s <<< FAILURE! -- in io.wiom.enforcement.EnforcementServiceUnitTest
+io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleEvaluationCycleClosed -- Time elapsed: 0.014 s <<< FAILURE!
+Wanted but not invoked:
+eventPublisher.publishEvent(<any>);
+-> at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+
+However, there was exactly 1 interaction with this mock:
+eventPublisher.publishEvent(
+    EsHealthyCycleConfirmed[cycleId=cycle-123, cspsProcessed=42, cycleCompletedAt=2026-03-28T18:34:40.709725Z, confirmedAt=2026-03-28T18:34:40.709726Z, eventId=73e2bef2-398d-4237-9c74-2a0932069fb0]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.handleEvaluationCycleClosed(EnforcementPostureService.java:245)
+
+
+	at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+	at io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleEvaluationCycleClosed(EnforcementServiceUnitTest.java:245)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleCiIntegration -- Time elapsed: 0.022 s <<< FAILURE!
+Wanted but not invoked:
+eventPublisher.publishEvent(<any>);
+-> at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+
+However, there was exactly 1 interaction with this mock:
+eventPublisher.publishEvent(
+    ResetCleared[cspId=36ec49ed-9263-4e58-90e0-0fd8a2c35e3f, interventionId=c2d4e1fc-9a12-4c80-94c4-398b3b3920b8, clearedAt=2026-03-28T18:34:40.742995Z, eventId=a8dd6017-ebcb-4a59-a52e-faf8ce28499d]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.handleCiRecoveryConfirmed(EnforcementPostureService.java:219)
+
+
+	at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+	at io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleCiIntegration(EnforcementServiceUnitTest.java:232)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleFpvFlagging -- Time elapsed: 0.010 s <<< FAILURE!
+Wanted but not invoked:
+eventPublisher.publishEvent(<any>);
+-> at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+
+However, there were exactly 2 interactions with this mock:
+eventPublisher.publishEvent(
+    EnforceTriggerFpv[cspId=b3567e86-6bbb-4b54-a947-3a19186fc509, fpvType=DEVICE_DAMAGE, fpvSeverity=SERIOUS, evidenceSource=TELEMETRY_RELIABILITY_BREACH, fpvEventId=301318cf-5d8c-4556-9d55-e63674ef099c, triggeredAt=2026-03-28T18:34:40.748242Z, eventId=3db29c62-8566-4aed-b2ab-a9500ef42e49]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.handleFpvEventDetected(EnforcementPostureService.java:276)
+
+eventPublisher.publishEvent(
+    EnforcementPostureUpdated[cspId=b3567e86-6bbb-4b54-a947-3a19186fc509, postureState=RESTRICTED, dominantTrack=INTEGRITY, reasonCode=FPV_FLAGGED_DEVICE_DAMAGE, effectiveAt=2026-03-28T18:34:40.748596Z, eventId=a82f7e68-461d-44a3-a857-9c9a2690089c]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.EmitPostureUpdate(EnforcementPostureService.java:311)
+
+
+	at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+	at io.wiom.enforcement.EnforcementServiceUnitTest.shouldHandleFpvFlagging(EnforcementServiceUnitTest.java:169)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+io.wiom.enforcement.EnforcementServiceUnitTest.shouldAutoResetOnCompliant -- Time elapsed: 0.003 s <<< FAILURE!
+Wanted but not invoked:
+eventPublisher.publishEvent(<any>);
+-> at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+Actually, there were zero interactions with this mock.
+
+	at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+	at io.wiom.enforcement.EnforcementServiceUnitTest.shouldAutoResetOnCompliant(EnforcementServiceUnitTest.java:116)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+io.wiom.enforcement.EnforcementServiceUnitTest.shouldTransitionFromPatternWatchToRestricted -- Time elapsed: 0.003 s <<< FAILURE!
+Wanted but not invoked:
+eventPublisher.publishEvent(<any>);
+-> at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+
+However, there were exactly 3 interactions with this mock:
+eventPublisher.publishEvent(
+    CapabilityResetTriggered[cspId=194180fa-3476-4b85-b36a-113663c9351e, triggerSourceState=NON_COMPLIANT, triggerReason=E02_THRESHOLD_REACHED, triggeredAt=2026-03-28T18:34:40.764757Z, eventId=d42a4c02-bc67-4d37-91ec-969085709e90]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.handleQualityNonCompliant(EnforcementPostureService.java:106)
+
+eventPublisher.publishEvent(
+    EnforceTriggerRestriction[cspId=194180fa-3476-4b85-b36a-113663c9351e, transitionReason=E02_THRESHOLD, consecutiveNonCompliantWindows=3, triggeredAt=2026-03-28T18:34:40.765002Z, eventId=c0dc51d9-6e94-424c-bed0-2659175a82cf]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.handleQualityNonCompliant(EnforcementPostureService.java:115)
+
+eventPublisher.publishEvent(
+    EnforcementPostureUpdated[cspId=194180fa-3476-4b85-b36a-113663c9351e, postureState=RESTRICTED, dominantTrack=PERFORMANCE, reasonCode=NON_COMPLIANT_E02_THRESHOLD, effectiveAt=2026-03-28T18:34:40.765133Z, eventId=14d7ce33-c941-4731-9b3c-7e02dc6c66b1]
+);
+-> at io.wiom.enforcement.domain.service.EnforcementPostureService.EmitPostureUpdate(EnforcementPostureService.java:311)
+
+
+	at org.springframework.context.ApplicationEventPublisher.publishEvent(ApplicationEventPublisher.java:65)
+	at io.wiom.enforcement.EnforcementServiceUnitTest.shouldTransitionFromPatternWatchToRestricted(EnforcementServiceUnitTest.java:93)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
